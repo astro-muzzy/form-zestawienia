@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formularz — Zestawienie zobowiązań</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+
+  <!-- html2pdf -->
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="logo">HD</div>
+      <div>
+        <div class="title">Formularz — Zestawienie zobowiązań</div>
+        <div class="subtitle">Podstrona: /formularz-zestawienia/</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="../formularz-dane/">← Wróć do danych</a>
+      <button id="btnSavePdfAll" class="btn primary" type="button">Zapisz PDF (2 strony)</button>
+      <button id="btnPrintAll" class="btn" type="button">Drukuj (2 strony)</button>
+      <button id="btnClear" class="btn danger" type="button">Wyczyść</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell">
+
+      <!-- EKRAN: tylko zestawienia -->
+      <section class="paper no-print">
+        <div class="doc-header">
+          <div>
+            <h1>ZESTAWIENIE ZOBOWIĄZAŃ</h1>
+            <div class="muted small">Dodaj pozycje. Na końcu zapisz PDF/drukuj (2 strony).</div>
+          </div>
+          <div class="doc-meta">
+            <div><span class="muted">Data:</span> <span id="today"></span></div>
+          </div>
+        </div>
+
+        <section class="block">
+          <div class="block-head">
+            <h2>Zobowiązania</h2>
+            <button id="btnAddDebt" class="btn small" type="button">+ Dodaj zobowiązanie</button>
+          </div>
+
+          <div id="debtsCards" class="cards"></div>
+        </section>
+      </section>
+
+      <!-- PDF/PRINT: obie strony w jednym miejscu -->
+      <section id="printAreaAll" class="paper print-only">
+        <!-- wypełni JS -->
+      </section>
+
+    </div>
+  </main>
+
+  <script src="../assets/common.js"></script>
+  <script src="../assets/zestawienia.js"></script>
+</body>
+</html>
